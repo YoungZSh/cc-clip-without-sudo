@@ -2,9 +2,9 @@
 set -e
 
 # cc-clip installer
-# Usage: curl -fsSL https://raw.githubusercontent.com/ShunmeiCho/cc-clip/main/scripts/install.sh | sh
+# Usage: curl -fsSL https://raw.githubusercontent.com/youngzsh/cc-clip-without-sudo/main/scripts/install.sh | sh
 
-REPO="ShunmeiCho/cc-clip"
+REPO="youngzsh/cc-clip-without-sudo"
 INSTALL_DIR="${CC_CLIP_INSTALL_DIR:-$HOME/.local/bin}"
 
 detect_platform() {

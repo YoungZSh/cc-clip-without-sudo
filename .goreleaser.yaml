@@ -31,8 +31,8 @@ checksum:
 
 release:
   github:
-    owner: ShunmeiCho
-    name: cc-clip
+    owner: youngzsh
+    name: cc-clip-without-sudo
   draft: false
   prerelease: auto
 

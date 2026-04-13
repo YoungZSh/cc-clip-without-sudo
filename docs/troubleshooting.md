@@ -19,9 +19,9 @@ curl -s http://127.0.0.1:18339/health
 ssh myserver "curl -s http://127.0.0.1:18339/health"
 # Expected: {"status":"ok"}
 
-# 3. Remote: Is the shim taking priority over real xclip?
+# 3. Remote: Is the shim installed?
 ssh myserver "which xclip"
-# Expected: /home/<user>/.local/bin/xclip  (NOT /usr/bin/xclip)
+# Expected: /home/<user>/.local/bin/xclip  (real xclip is NOT required)
 
 # 4. Remote: Does the shim intercept correctly? (copy an image on Mac first)
 ssh myserver 'CC_CLIP_DEBUG=1 xclip -selection clipboard -t TARGETS -o'
@@ -130,9 +130,9 @@ cc-clip service install
 
 ## `~/.local/bin` Not in PATH
 
-**Symptom:** `cc-clip connect` shows WARNING: `'which xclip' resolves to /usr/bin/xclip, not ~/.local/bin/xclip`.
+**Symptom:** `which xclip` does not resolve to `~/.local/bin/xclip`.
 
-**Cause:** The shim is installed to `~/.local/bin/` but it's not first in PATH, so the system uses `/usr/bin/xclip` instead.
+**Cause:** The shim is installed to `~/.local/bin/` but it's not first in PATH. Note: real `xclip` does **not** need to be installed — the shim handles clipboard calls directly via the SSH tunnel.
 
 **Fix:** `cc-clip connect` auto-detects your remote shell and prepends a PATH marker to the appropriate rc file. If auto-fix didn't work, add manually:
 

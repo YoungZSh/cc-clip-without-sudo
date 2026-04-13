@@ -26,7 +26,11 @@ _cc_clip_log() {
 
 _cc_clip_fallback() {
     _cc_clip_log "falling back to real xclip: $REAL_XCLIP $*"
-    exec "$REAL_XCLIP" "$@"
+    if [ -x "$REAL_XCLIP" ]; then
+        exec "$REAL_XCLIP" "$@"
+    fi
+    _cc_clip_log "real xclip not found, exiting"
+    exit 1
 }
 
 _cc_clip_read_token() {
@@ -177,7 +181,11 @@ _cc_clip_log() {
 
 _cc_clip_fallback() {
     _cc_clip_log "falling back to real wl-paste: $REAL_WL_PASTE $*"
-    exec "$REAL_WL_PASTE" "$@"
+    if [ -x "$REAL_WL_PASTE" ]; then
+        exec "$REAL_WL_PASTE" "$@"
+    fi
+    _cc_clip_log "real wl-paste not found, exiting"
+    exit 1
 }
 
 _cc_clip_read_token() {

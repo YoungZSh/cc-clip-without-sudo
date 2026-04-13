@@ -110,8 +110,11 @@ func resolveInInteractiveShell(host, bin string) (string, error) {
 		shellName = "zsh"
 	}
 
+	// Use a login shell (-l) instead of interactive (-i) to avoid
+	// "cannot set terminal process group" noise from bash -i over SSH.
+	// Login shells source profile/rc files without requiring a tty.
 	out, err := remoteExecNoForward(host, fmt.Sprintf(
-		`%s -ic 'which %s 2>/dev/null || echo "not in PATH"'`,
+		`%s -lc 'which %s 2>/dev/null || echo "not in PATH"'`,
 		shellName,
 		bin,
 	))

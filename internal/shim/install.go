@@ -111,7 +111,10 @@ func Install(target Target, installDir string, port int) (InstallResult, error) 
 
 	realPath, err := findRealBinary(binName, installDir)
 	if err != nil {
-		// No real binary found — that's OK for SSH servers without display
+		// No real binary found — that's fine: the shim works without it.
+		// The fallback path is only used if the shim needs to pass through
+		// non-image calls; if the real binary doesn't exist, the shim
+		// gracefully exits instead of crashing.
 		realPath = fmt.Sprintf("/usr/bin/%s", binName)
 	}
 
